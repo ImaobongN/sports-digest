@@ -149,7 +149,7 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
     </div>
     <div class="grid" id="grid"></div>
     <div class="more"><button class="btn" id="moreBtn" type="button" hidden>Show more stories</button></div>
-    <footer>Shows the past week of news. Stories, photos and logos load live from ESPN each time you open this page, so it is always current without any manual updates. Headlines link to the full story on ESPN.</footer>
+    <footer>Shows the past week of news. Stories, photos and logos load live from ESPN each time you open this page, and refresh automatically every minute while it is open. Headlines link to the full story on ESPN.</footer>
   </div>
 </section>
 <script>
@@ -338,8 +338,8 @@ async function loadAll(){
   busy=false;window.__last=Date.now();
 }
 loadAll();
-setInterval(loadAll,30*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(window.__last||0)>30*60*1000)loadAll()});
+setInterval(()=>{if(!document.hidden)loadAll()},60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(window.__last||0)>60*1000)loadAll()});
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
